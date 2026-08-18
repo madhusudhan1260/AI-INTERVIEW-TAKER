@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview - InterViewAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/interview.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">InterViewAI</div>
+        <div id="progressIndicator" class="interview-progress">Question 1 / 5</div>
+    </header>
+
+    <main class="interview-container">
+        <!-- AI Stage -->
+        <section class="interview-card ai-section">
+            <div class="ai-avatar">🤖</div>
+            <div id="aiStatus" class="ai-status">Ready</div>
+            <p id="aiMessage" class="ai-message">Click "Start Recording" when you are ready to answer.</p>
+        </section>
+
+        <!-- User Video Preview -->
+        <section class="interview-card camera-section">
+            <div class="camera-box">
+                <video id="userVideo" autoplay playsinline muted></video>
+                <div id="cameraPlaceholder" class="camera-placeholder">Camera Off</div>
+            </div>
+            <div class="media-controls">
+                <button id="toggleCamBtn" class="btn btn-secondary">Turn On Camera</button>
+            </div>
+        </section>
+
+        <!-- Question & Controls -->
+        <section class="interview-card question-section">
+            <span class="badge">Question</span>
+            <h2 id="questionText">Can you explain the difference between synchronous and asynchronous execution in JavaScript?</h2>
+            
+            <div class="transcript-box">
+                <span class="transcript-label">Live Transcript:</span>
+                <p id="transcriptText">Your answer will appear here in real time...</p>
+            </div>
+
+            <div class="action-bar">
+                <button id="recordBtn" class="btn">Start Recording</button>
+                <button id="nextBtn" class="btn btn-secondary">Next Question</button>
+                <a href="results.html" class="btn btn-secondary">Finish Early</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/interview.js"></script>
+</body>
+</html>

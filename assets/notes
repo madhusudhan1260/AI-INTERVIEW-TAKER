@@ -1,0 +1,27 @@
+🌐 🌐 HTML Files
+index.html — Landing/home page. Introduces InterViewAI and has Get Started/Login/Register.
+login.html — Login page. Takes email/password and sends them to backend.
+register.html — Registration page. Takes user details and creates an account.
+dashboard.html — Main user dashboard. Shows interview, resume, results and study-plan options.
+interview.html — AI interview room. Shows AI, camera, questions, microphone and interview controls.
+results.html — Interview results page. Shows scores, feedback and PASS/FAIL.
+resume.html — Resume page. Allows user to upload resume and view AI analysis.
+study-plan.html — Study plan page. Shows AI-generated personalized preparation plan.
+profile.html — User profile page. Shows/edits name, email, skills and target job.
+🎨 CSS Files
+style.css — Common design for the whole website. Navbar, buttons, fonts, cards, etc.
+login.css — Design for login and registration pages. Forms, inputs and authentication buttons.
+dashboard.css — Dashboard-specific design. Cards, statistics and dashboard layout.
+interview.css — Interview-room design. AI panel, camera, question box and controls.
+responsive.css — Makes the website work properly on mobile, tablet and laptop.
+⚙️ JavaScript Files
+api.js — Main bridge between frontend and Vishvanth's backend. Sends/receives data using APIs.
+auth.js — Handles login, registration, logout and authentication.
+dashboard.js — Loads user information, interview history and dashboard statistics.
+interview.js — Controls interview functions like questions, camera, microphone, timer and answers.
+resume.js — Handles resume selection/upload and displays AI analysis.
+results.js — Gets interview scores from backend and displays the results.
+study-plan.js — Gets the AI-generated study plan and displays it.
+🖼️ Assets
+assets/images/ — Store logos, AI avatar, backgrounds and other images.
+assets/icons/ — Store camera, microphone, profile and other icons.

@@ -1,0 +1,1 @@
+console.log("Study plan page loaded");

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Parser - InterViewAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">InterViewAI</div>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h1>Upload Resume</h1>
+            <p>Upload a PDF to parse your primary skills and past projects.</p>
+
+            <form id="resumeForm">
+                <label for="resumeFile">Select PDF Document</label>
+                <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" required>
+                <button type="submit" class="btn">Analyze with AI</button>
+            </form>
+
+            <div id="resumeResult" class="form-message"></div>
+        </div>
+    </main>
+
+    <script src="js/resume.js"></script>
+</body>
+</html>
