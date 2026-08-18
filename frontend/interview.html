@@ -10,46 +10,51 @@
 <body>
     <header class="navbar">
         <div class="logo">InterViewAI</div>
-        <div id="progressIndicator" class="interview-progress">Question 1 / 5</div>
+        <div id="progressIndicator" class="interview-progress">Question 1 / 4</div>
     </header>
 
     <main class="interview-container">
         <!-- AI Stage -->
         <section class="interview-card ai-section">
             <div class="ai-avatar">🤖</div>
-            <div id="aiStatus" class="ai-status">Ready</div>
+            <div id="aiStatus" class="ai-status">READY</div>
             <p id="aiMessage" class="ai-message">Click "Start Recording" when you are ready to answer.</p>
         </section>
 
         <!-- User Video Preview -->
         <section class="interview-card camera-section">
-            <div class="camera-box">
-                <video id="userVideo" autoplay playsinline muted></video>
-                <div id="cameraPlaceholder" class="camera-placeholder">Camera Off</div>
+            <div class="camera-box" style="position: relative; overflow: hidden; background: #0f172a; border-radius: 8px; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+                <video id="userVideo" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                <div id="cameraPlaceholder" class="camera-placeholder" style="color: #94a3b8; font-weight: 500;">Camera Off</div>
             </div>
-            <div class="media-controls">
-                <button id="toggleCamBtn" class="btn btn-secondary">Turn On Camera</button>
+            <div class="media-controls" style="margin-top: 1rem; text-align: center;">
+                <button type="button" id="toggleCamBtn" class="btn btn-secondary">Turn On Camera</button>
             </div>
         </section>
 
         <!-- Question & Controls -->
         <section class="interview-card question-section">
-            <span class="badge">Question</span>
-            <h2 id="questionText">Can you explain the difference between synchronous and asynchronous execution in JavaScript?</h2>
+            <span class="badge" id="categoryBadge">Question</span>
+            <h2 id="questionText">Loading your interview question...</h2>
             
-            <div class="transcript-box">
-                <span class="transcript-label">Live Transcript:</span>
-                <p id="transcriptText">Your answer will appear here in real time...</p>
+            <div class="transcript-box" style="margin: 1.25rem 0;">
+                <span class="transcript-label" style="display: block; font-size: 0.8rem; font-weight: 700; color: #64748b; margin-bottom: 0.35rem; text-transform: uppercase;">Live Transcript:</span>
+                <textarea id="transcriptInput" style="width: 100%; min-height: 100px; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px; font-family: inherit; font-size: 0.95rem; line-height: 1.5; color: #1e293b;" placeholder="Your answer will appear here in real time as you speak, or you can type directly..."></textarea>
             </div>
 
-            <div class="action-bar">
-                <button id="recordBtn" class="btn">Start Recording</button>
-                <button id="nextBtn" class="btn btn-secondary">Next Question</button>
-                <a href="results.html" class="btn btn-secondary">Finish Early</a>
+            <!-- Feedback Area -->
+            <div id="feedbackContainer" style="display: none; margin-bottom: 1.25rem;"></div>
+
+            <div class="action-bar" style="display: flex; gap: 0.75rem; align-items: center;">
+                <button type="button" id="recordBtn" class="btn btn-primary">Start Recording</button>
+                <button type="button" id="nextBtn" class="btn btn-secondary">Next Question</button>
+                <button type="button" id="finishBtn" class="btn btn-secondary">Finish Early</button>
             </div>
         </section>
     </main>
 
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
     <script src="js/interview.js"></script>
 </body>
 </html>

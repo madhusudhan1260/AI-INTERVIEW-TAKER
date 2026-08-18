@@ -21,24 +21,25 @@
             <h1>Welcome Back</h1>
             <p>Log in to access your interview dashboard.</p>
             
-            <form id="loginForm">
+            <form id="loginForm" onsubmit="return false;">
                 <label for="email">Email</label>
                 <input type="email" id="email" required placeholder="you@domain.com">
                 
                 <label for="password">Password</label>
                 <input type="password" id="password" required placeholder="••••••••">
                 
-                <button type="submit" class="btn">Sign In</button>
+                <button type="button" id="loginSubmitBtn" class="btn">Sign In</button>
             </form>
 
-            <div id="loginMessage" class="form-message"></div>
+            <div id="loginMessage" class="form-message" style="display: none;"></div>
 
             <div class="auth-footer">
                 Don't have an account? <a href="register.html">Register</a>
             </div>
         </div>
     </main>
-
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
 </body>
 </html>

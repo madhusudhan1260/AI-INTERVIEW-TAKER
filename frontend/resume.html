@@ -12,25 +12,73 @@
         <div class="logo">InterViewAI</div>
         <nav>
             <a href="dashboard.html">Dashboard</a>
+            <a href="interview.html">Mock Interview</a>
+            <a href="study-plan.html">Study Plan</a>
             <a href="profile.html">Profile</a>
         </nav>
     </header>
 
-    <main class="auth-container">
-        <div class="auth-card">
-            <h1>Upload Resume</h1>
-            <p>Upload a PDF to parse your primary skills and past projects.</p>
+    <main class="auth-container" style="max-width: 720px; margin: 2rem auto; padding: 0 1rem;">
+        <div class="auth-card" style="max-width: 100%;">
+            <h1>Resume ATS Analyzer</h1>
+            <p>Upload your PDF resume to analyze keywords, technical skills, and ATS alignment.</p>
 
             <form id="resumeForm">
                 <label for="resumeFile">Select PDF Document</label>
-                <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" required>
-                <button type="submit" class="btn">Analyze with AI</button>
+                <input type="file" id="resumeFile" accept=".pdf" required style="padding: 0.5rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; width: 100%; cursor: pointer;">
+                <button type="submit" id="analyzeBtn" class="btn" style="margin-top: 1rem; width: 100%;">Analyze with AI</button>
             </form>
 
-            <div id="resumeResult" class="form-message"></div>
+            <div id="resumeStatus" class="form-message" style="display: none;"></div>
+
+            <!-- Analysis Results Section -->
+            <div id="resumeResultsContainer" style="display: none; margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; text-align: left;">
+                
+                <!-- Main Score Badge -->
+                <div style="background: #f1f5f9; padding: 1.25rem; border-radius: 8px; text-align: center; margin-bottom: 1.5rem;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Overall ATS Compatibility</span>
+                    <h2 id="overallScore" style="font-size: 2.5rem; margin: 0.35rem 0; color: #4f46e5;">0%</h2>
+                </div>
+
+                <!-- Sub-score grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 0.8rem; color: #64748b;">Technical Skills</span>
+                        <h3 id="techScore" style="margin: 0.25rem 0 0 0; color: #0f172a;">0%</h3>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 0.8rem; color: #64748b;">Projects Depth</span>
+                        <h3 id="projectScore" style="margin: 0.25rem 0 0 0; color: #0f172a;">0%</h3>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 0.8rem; color: #64748b;">Experience Match</span>
+                        <h3 id="expScore" style="margin: 0.25rem 0 0 0; color: #0f172a;">0%</h3>
+                    </div>
+                </div>
+
+                <!-- Extracted Skills -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: #1e293b;">Extracted Skills</h3>
+                    <div id="extractedSkillsList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+                </div>
+
+                <!-- Missing Keywords Checklist -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: #1e293b;">Missing Key Competencies</h3>
+                    <ul id="missingSkillsList" style="list-style: none; padding: 0; margin: 0;"></ul>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: #1e293b;">AI Optimization Suggestions</h3>
+                    <ul id="recommendationsList" style="padding-left: 1.25rem; margin: 0; color: #475569;"></ul>
+                </div>
+            </div>
         </div>
     </main>
 
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
     <script src="js/resume.js"></script>
 </body>
 </html>

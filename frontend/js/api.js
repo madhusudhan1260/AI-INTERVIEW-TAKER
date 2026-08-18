@@ -1,86 +1,71 @@
 /**
- * InterviewAI — Frontend API Client
- * Base URL targets the local Flask backend running on port 3000
+ * InterviewAI — Core API Client
  */
 
 const API_BASE_URL = 'http://127.0.0.1:3000/api';
 
 class APIClient {
-  // Token Management
-  static setToken(token) {
-    localStorage.setItem('interviewai_token', token);
+  static setToken(token) { 
+    localStorage.setItem('interviewai_token', token); 
   }
 
-  static getToken() {
-    return localStorage.getItem('interviewai_token');
+  static getToken() { 
+    return localStorage.getItem('interviewai_token'); 
   }
 
-  static removeToken() {
-    localStorage.removeItem('interviewai_token');
-    localStorage.removeItem('interviewai_user');
+  static setUser(user) { 
+    localStorage.setItem('interviewai_user', JSON.stringify(user)); 
   }
 
-  static setUser(user) {
-    localStorage.setItem('interviewai_user', JSON.stringify(user));
-  }
-
-  static getUser() {
-    const user = localStorage.getItem('interviewai_user');
-    return user ? JSON.parse(user) : null;
+  static getUser() { 
+    const u = localStorage.getItem('interviewai_user'); 
+    return u ? JSON.parse(u) : null; 
   }
 
   static isAuthenticated() {
     return !!this.getToken();
   }
 
-  // Core Fetch Wrapper
+  static logout() {
+    localStorage.removeItem('interviewai_token');
+    localStorage.removeItem('interviewai_user');
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+  }
+
   static async request(endpoint, options = {}) {
     const url = `${API_BASE_URL}${endpoint}`;
     const headers = options.headers || {};
-
     const token = this.getToken();
+    
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    // Default to application/json unless sending FormData (e.g. file upload)
     if (!(options.body instanceof FormData)) {
       headers['Content-Type'] = 'application/json';
     }
 
-    const config = {
-      ...options,
-      headers
-    };
-
     try {
-      const response = await fetch(url, config);
-      const data = await response.json();
-
-      if (!response.ok) {
-        // If unauthorized or token expired, clean up session
-        if (response.status === 401 && !endpoint.includes('/auth/login')) {
-          this.removeToken();
-          window.location.href = '/login.html';
+      const res = await fetch(url, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      
+      if (!res.ok) {
+        if (res.status === 401 && !endpoint.includes('/auth/')) {
+          this.logout();
         }
-        throw new Error(data.error || data.msg || 'Something went wrong');
+        throw new Error(data.error || data.msg || data.message || `Request failed (${res.status})`);
       }
-
       return data;
-    } catch (error) {
-      console.error(`[API Error] ${endpoint}:`, error.message);
-      throw error;
+    } catch (err) {
+      console.error(`[API Error] ${endpoint}:`, err);
+      throw err;
     }
   }
 
-  /* ================= AUTHENTICATION ================= */
-
-  static async register(userData) {
-    // userData: { name, email, password, target_role, experience_level, skills }
-    const res = await this.request('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(userData)
-    });
+  // Auth
+  static async register(data) {
+    const res = await this.request('/auth/register', { method: 'POST', body: JSON.stringify(data) });
     if (res.access_token) {
       this.setToken(res.access_token);
       this.setUser(res.user);
@@ -88,12 +73,8 @@ class APIClient {
     return res;
   }
 
-  static async login(credentials) {
-    // credentials: { email, password }
-    const res = await this.request('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify(credentials)
-    });
+  static async login(data) {
+    const res = await this.request('/auth/login', { method: 'POST', body: JSON.stringify(data) });
     if (res.access_token) {
       this.setToken(res.access_token);
       this.setUser(res.user);
@@ -101,85 +82,54 @@ class APIClient {
     return res;
   }
 
-  static logout() {
-    this.removeToken();
-    window.location.href = '/login.html';
+  static getProfile() { 
+    return this.request('/auth/profile', { method: 'GET' }); 
   }
 
-  static async getProfile() {
-    return await this.request('/auth/profile', { method: 'GET' });
+  // Interview & Transcripts
+  static createInterview(data) { 
+    return this.request('/interview/create', { method: 'POST', body: JSON.stringify(data) }); 
   }
 
-  static async updateProfile(profileData) {
-    return await this.request('/auth/profile', {
-      method: 'PUT',
-      body: JSON.stringify(profileData)
-    });
+  static getInterview(id) { 
+    return this.request(`/interview/${id}`, { method: 'GET' }); 
   }
 
-  /* ================= INTERVIEW ENGINE ================= */
-
-  static async createInterview(params) {
-    // params: { job_role, round_type, difficulty, question_count }
-    return await this.request('/interview/create', {
-      method: 'POST',
-      body: JSON.stringify(params)
-    });
+  static submitAnswer(qId, ans) { 
+    return this.request('/interview/submit-answer', { method: 'POST', body: JSON.stringify({ question_id: qId, answer: ans }) }); 
   }
 
-  static async getInterview(interviewId) {
-    return await this.request(`/interview/${interviewId}`, { method: 'GET' });
+  static completeInterview(id) { 
+    return this.request(`/interview/${id}/complete`, { method: 'POST' }); 
   }
 
-  static async submitAnswer(questionId, answer) {
-    return await this.request('/interview/submit-answer', {
-      method: 'POST',
-      body: JSON.stringify({ question_id: questionId, answer })
-    });
+  // Resume
+  static uploadResume(file) { 
+    const fd = new FormData(); 
+    fd.append('file', file); 
+    return this.request('/resume/upload', { method: 'POST', body: fd }); 
   }
 
-  static async completeInterview(interviewId) {
-    return await this.request(`/interview/${interviewId}/complete`, {
-      method: 'POST'
-    });
+  static getLatestResume() {
+    return this.request('/resume/latest', { method: 'GET' });
   }
 
-  /* ================= RESUME ATS PARSER ================= */
-
-  static async uploadResume(file) {
-    const formData = new FormData();
-    formData.append('file', file);
-
-    return await this.request('/resume/upload', {
-      method: 'POST',
-      body: formData
-    });
+  // Dashboard & Study Plan
+  static getDashboard() { 
+    return this.request('/results/dashboard', { method: 'GET' }); 
   }
 
-  static async getLatestResume() {
-    return await this.request('/resume/latest', { method: 'GET' });
+  static getHistory() {
+    return this.request('/results/history', { method: 'GET' });
   }
 
-  /* ================= RESULTS & DASHBOARD ================= */
-
-  static async getDashboard() {
-    return await this.request('/results/dashboard', { method: 'GET' });
+  static generateStudyPlan() { 
+    return this.request('/study-plan/generate', { method: 'POST' }); 
   }
 
-  static async getHistory() {
-    return await this.request('/results/history', { method: 'GET' });
-  }
-
-  /* ================= STUDY PLAN ================= */
-
-  static async generateStudyPlan() {
-    return await this.request('/study-plan/generate', { method: 'POST' });
-  }
-
-  static async getLatestStudyPlan() {
-    return await this.request('/study-plan/latest', { method: 'GET' });
+  static getLatestStudyPlan() {
+    return this.request('/study-plan/latest', { method: 'GET' });
   }
 }
 
-// Make globally accessible across script tags
 window.APIClient = APIClient;
